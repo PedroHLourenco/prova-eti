@@ -1,15 +1,20 @@
-import { Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import { CreateTripDto } from './dto/create-trip.dto';
+import { TripsService } from './trips.service';
+import { Trip } from './interfaces/trip.interface';
 
 @Controller('trips')
 export class TripsController {
+  constructor(private tripsService: TripsService) {}
+
   @Post()
-  create(): string {
-    return 'This action adds a new trip';
+  async create(@Body() createTripDto: CreateTripDto) {
+    this.tripsService.create(createTripDto);
   }
 
   @Get()
-  findAll(): string {
-    return 'This action returns all trips';
+  async findAll(): Promise<Trip[]> {
+    return this.tripsService.findAll();
   }
 
   @Get(':id')
