@@ -85,21 +85,11 @@ export class TripsService {
   }
 
   async remove(id: number): Promise<void> {
-    console.log(`[DEBUG] Service: Buscando viagem com ID: ${id}`);
-    
-    const trip = await this.tripRepo.findOne({
-      where: { id },
-      relations: ['destinations'],
-    });
+    const result = await this.tripRepo.delete(id);
 
-    if (!trip) {
-      console.log(`[DEBUG] Service: Viagem ${id} não encontrada`);
+    if (result.affected === 0) {
       throw new NotFoundException('Trip not found');
     }
-
-    console.log(`[DEBUG] Service: Viagem ${id} encontrada, removendo...`);
-    await this.tripRepo.remove(trip);
-    console.log(`[DEBUG] Service: Viagem ${id} removida com sucesso`);
   }
 
   async addDestination(tripId: number, name: string): Promise<Trip> {

@@ -26,12 +26,6 @@ export class TripsController {
     return this.service.findAll();
   }
 
-  @Get('test')
-  test() {
-    console.log('[DEBUG] Test endpoint called');
-    return { message: 'API is working', timestamp: new Date().toISOString() };
-  }
-
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.service.findOne(id);
@@ -51,13 +45,10 @@ export class TripsController {
 
   @Delete(':id')
   async remove(@Param('id', ParseIntPipe) id: number) {
-    console.log(`[DEBUG] Controller: Recebendo requisição para excluir viagem ID: ${id}`);
     try {
       await this.service.remove(id);
-      console.log(`[DEBUG] Controller: Viagem ${id} excluída com sucesso`);
       return { message: 'Trip deleted successfully' };
     } catch (error) {
-      console.error(`[DEBUG] Controller: Erro ao excluir viagem ${id}:`, error);
       throw error;
     }
   }

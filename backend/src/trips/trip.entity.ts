@@ -20,7 +20,6 @@ export class Trip {
 
   @OneToMany(() => Destination, (destination) => destination.trip, {
     cascade: ['insert', 'update', 'remove'],
-    eager: true,
   })
   destinations!: Destination[];
 }

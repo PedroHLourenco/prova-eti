@@ -9,6 +9,6 @@ export class Destination {
   @Column({ type: 'varchar', length: 255 })
   name!: string;
 
-  @ManyToOne(() => Trip, (trip) => trip.destinations, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Trip, { onDelete: 'CASCADE' })
   trip!: Trip;
 }
