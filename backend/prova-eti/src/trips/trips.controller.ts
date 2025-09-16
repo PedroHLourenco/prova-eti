@@ -7,6 +7,7 @@ import { Trip } from './interfaces/trip.interface';
 export class TripsController {
   constructor(private tripsService: TripsService) {}
 
+  // CRUD para viagens
   @Post()
   async create(@Body() createTripDto: CreateTripDto) {
     this.tripsService.create(createTripDto);
@@ -17,18 +18,35 @@ export class TripsController {
     return this.tripsService.findAll();
   }
 
-  @Get(':id')
+  @Get(':Id')
   findOne(): string {
     return 'This action returns a specific trip';
   }
 
-  @Put(':id')
+  @Put(':Id')
   update(): string {
     return 'This action updates a specific trip';
   }
 
-  @Delete(':id')
+  @Delete(':Id')
   remove(): string {
     return 'This action removes a specific trip';
+  }
+
+  // métodos adicionais para destinos
+  @Post(':tripId/destinations/:destinationId')
+  async addDestination(
+    @Body('tripId') tripId: string,
+    @Body('destinationId') destinationId: string,
+  ) {
+    return this.tripsService.addDestination(tripId, destinationId);
+  }
+
+  @Delete(':tripId/destinations/:destinationId')
+  async removeDestination(
+    @Body('tripId') tripId: string,
+    @Body('destinationId') destinationId: string,
+  ) {
+    return this.tripsService.removeDestination(tripId, destinationId);
   }
 }
