@@ -16,20 +16,9 @@ interface TripCardProps {
 
 export const TripCard: React.FC<TripCardProps> = ({ trip, onEdit, onDelete }) => {
   const handleDelete = () => {
-    Alert.alert(
-      'Confirmar Exclusão',
-      `Tem certeza que deseja excluir a viagem "${trip.name}"?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        { 
-          text: 'Excluir', 
-          style: 'destructive', 
-          onPress: () => {
-            onDelete(trip.id);
-          }
-        },
-      ]
-    );
+    if (window.confirm(`Tem certeza que deseja excluir a viagem "${trip.name}"?`)) {
+      onDelete(trip.id);
+    }
   };
 
   const handleEdit = () => {

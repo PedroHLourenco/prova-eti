@@ -81,12 +81,9 @@ export const TripsScreen: React.FC = () => {
     try {
       await apiService.deleteTrip(id);
       await loadTrips();
-      Alert.alert("Sucesso", "Viagem excluída com sucesso!");
+      alert("Viagem excluída com sucesso!");
     } catch (error) {
-      Alert.alert(
-        "Erro",
-        (error as Error).message || "Não foi possível excluir a viagem"
-      );
+      alert((error as Error).message || "Não foi possível excluir a viagem");
     }
   };
 
